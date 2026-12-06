@@ -1,10 +1,8 @@
 FIELDSENSE SMART NPK WEBSITE
 
-1. Extract this ZIP.
-2. Open index.html in Chrome.
-3. Open API Settings from the left navigation.
-4. Paste your deployed Google Apps Script Web App URL ending in /exec.
-5. Click Save & connect.
+1. Open the public GitHub Pages URL (or index.html over an HTTP server) in any browser.
+2. The dashboard automatically connects to the configured public Google Apps Script API and refreshes every 30 seconds.
+3. Use API Settings only if you want to test a different Apps Script Web App URL or adjust the refresh interval.
 
 Expected API JSON format:
 {
