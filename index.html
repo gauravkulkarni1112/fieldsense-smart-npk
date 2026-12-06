@@ -66,5 +66,13 @@ function updateMap(){let r=data[0];if(!r)return;let lat=n(r,'lat'),lon=n(r,'lon'
 async function loadData(){let url=$('apiUrl').value.trim()||localStorage.getItem('npkApi');if(!url){$('message').textContent='Paste your Apps Script URL in API settings.';return}try{let res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);let json=await res.json();if(!json.success||!Array.isArray(json.data))throw Error('Expected JSON with success:true and data array.');data=json.data; $('dot').style.background='#2b9b60';$('conn').textContent='Connected · '+data.length+' records';$('message').textContent='Connection successful. '+data.length+' records received.';render()}catch(e){$('dot').style.background='#d65c55';$('conn').textContent='Connection error';$('message').textContent='Error: '+e.message+' — verify the Web App URL, access setting and JSON response.';console.error(e)}}
 function saveSettings(){let u=$('apiUrl').value.trim(),s=Math.max(5,Math.min(300,Number($('interval').value)||10));if(!u){$('message').textContent='Please enter the Web App URL.';return}localStorage.setItem('npkApi',u);localStorage.setItem('npkInterval',s);if(timer)clearInterval(timer);timer=setInterval(loadData,s*1000);loadData()}
 function exportCSV(){if(!data.length)return alert('No data to export yet.');let keys=Object.keys(data[0]),csv=[keys,...data.map(r=>keys.map(k=>r[k]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='smart-npk-readings.csv';a.click();URL.revokeObjectURL(a.href)}
-$('apiUrl').value=localStorage.getItem('npkApi')||'';$('interval').value=localStorage.getItem('npkInterval')||10;timer=setInterval(loadData,Number($('interval').value)*1000);if($('apiUrl').value)loadData();
-</script></body></html>
+
+const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbyZV8j6PPFkVvoGvhlIzT5jmDY6MoDqNSr6EOS9RV1b7swlzbYHU2hLWplkd3idF6qXcA/exec";
+
+// Set the default API URL for every visitor
+$('apiUrl').value = DEFAULT_API_URL;
+$('interval').value = 30;
+
+// Automatically connect and refresh every 30 seconds
+timer = setInterval(loadData, 30000);
+loadData();
